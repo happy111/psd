@@ -1,0 +1,28 @@
+[project]
+name = "psd"
+version = "0.1.0"
+description = "PSD Workflow API - FastAPI backend for workflow management"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "boto3>=1.45.8",
+    "fastapi>=0.170.0",
+    "httpx>=0.29.0",
+    "httpx2>=2.18.3",
+    "mangum>=0.22.0",
+    "pydantic-settings>=2.16.4",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=0.24.0",
+    "uvicorn>=0.58.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["backend_lambda/tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --strict-markers -W ignore::DeprecationWarning:mangum.adapter"
+filterwarnings = [
+    "ignore::DeprecationWarning:mangum.adapter",
+]
