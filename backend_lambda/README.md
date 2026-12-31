@@ -18,17 +18,16 @@ PSD (Project State Documentation) Workflow API is a scalable, event-driven backe
 ```
 psd/
 ├── backend_lambda/              # AWS Lambda deployment package
+│   ├── app.py                  # FastAPI application factory
+│   ├── handler.py              # AWS Lambda entry point
+│   ├── conftest.py             # Shared pytest fixtures
+│   ├── pytest.ini              # Backend pytest configuration
 │   ├── src/
-│   │   ├── agents/              # AI agent coordination logic
-│   │   ├── conversation/        # Conversation management
 │   │   ├── core/                # Core application infrastructure
-│   │   ├── flow/                # Workflow state and flow logic
-│   │   ├── models/              # Data models
 │   │   ├── repository/          # Data access layer
 │   │   ├── routes/              # API endpoints
 │   │   ├── schemas/             # Request/response schemas
 │   │   ├── services/            # Business logic layer
-│   │   ├── app.py               # FastAPI application factory
 │   │   └── __init__.py
 │   └── tests/                   # Test suite
 │       ├── unit/                # Unit tests
@@ -313,12 +312,10 @@ pip install -e .
 
 ### Running Locally
 
-```bash
-# Using uvicorn for development
-uvicorn backend_lambda.src.app:app --reload --port 8000
+From the `psd` project root:
 
-# Or use the included main.py
-python main.py
+```bash
+uv run uvicorn app:app --app-dir backend_lambda --reload --port 8000
 ```
 
 ### Environment Variables
@@ -738,7 +735,7 @@ python -m pip install -r requirements-dev.txt
 Run the following command from the backend_lambda directory:
 
 ```bash
-python -m uvicorn src.app:app --reload
+python -m uvicorn app:app --reload
 ```
 
 ### API Documentation
@@ -746,6 +743,17 @@ python -m uvicorn src.app:app --reload
 - Swagger: http://127.0.0.1:8000/docs
 - ReDoc: http://127.0.0.1:8000/redoc
 - OpenAPI: http://127.0.0.1:8000/openapi.json
+
+### Health
+
+`GET /api/health` is public and returns the API status and the configured
+bucket without contacting external services. Agent and storage connectivity,
+extraction availability, and model values are `null` when not checked.
+
+Locally, `GET /api/health?deep=true` also checks the configured backend
+DynamoDB table with a read. A failed check returns `ok: false` and a storage
+error. Deep health is disabled outside the local environment. Agent and
+extraction checks are not implemented yet.
 
 ### Run Unit Tests
 
@@ -861,10 +869,10 @@ PSD_AUTH_MODE=demo
 PSD_DYNAMODB_ENDPOINT_URL=http://localhost:8000
 ```
 
-If DynamoDB Local uses port 8000, start FastAPI on another port:
+If DynamoDB Local uses port 8000, start FastAPI on another port from the project root:
 
 ```bash
-python -m uvicorn src.app:app --reload --port 8080
+uv run uvicorn app:app --app-dir backend_lambda --reload --port 8080
 ```
 
 ### AWS Lambda Configuration
@@ -1159,8 +1167,10 @@ Raw URLs, query strings, request bodies, response bodies, authentication tokens 
 
 ### Run Locally
 
+From the project root:
+
 ```bash
-python -m uvicorn src.app:app --reload --no-access-log
+uv run uvicorn app:app --app-dir backend_lambda --reload --no-access-log
 ```
 
 ### Test Request Headers

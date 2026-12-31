@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from src.app import create_app
+from app import create_app
 from src.core.config import get_settings
 
 

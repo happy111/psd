@@ -6,8 +6,8 @@ import boto3
 from botocore.client import BaseClient
 from botocore.config import Config
 
-from src.core.config import get_settings
-from src.core.logger import get_logger
+from .config import get_settings
+from .logger import get_logger
 
 
 logger = get_logger(__name__)
@@ -98,10 +98,10 @@ def get_dynamodb():
 
 def get_backend_state_table():
 
-    settings = get_settings()
+    table_name = get_backend_table_name()
 
     dynamodb = get_dynamodb()
 
     return dynamodb.Table(
-        settings.backend_state_table_name
+        table_name
     )

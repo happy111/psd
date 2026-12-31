@@ -18,11 +18,14 @@ class Settings(BaseSettings):
     # Application configuration
     app_name: str = "PSD Workflow API"
     app_version: str = "0.1.0"
+    default_demo_user: str = "demo-ipst"
+    users_table_name: str | None = None
+    agent_state_table_name: str | None = None
+    dynamodb_endpoint_url: str | None = None
 
     environment: Literal[
         "local", "dev", "qa", "staging", "prod"
     ] = "local"
-
     # Authentication configuration
     auth_mode: Literal["demo", "entra"] = "demo"
 
@@ -41,7 +44,7 @@ class Settings(BaseSettings):
     # DynamoDB configuration
     backend_state_table_name: str | None = None
     agent_state_table_name: str | None = None
-    dynamodb_endpoint_url: str | None = None
+    
 
     # S3 configuration
     s3_bucket_name: str | None = None

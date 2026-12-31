@@ -6,7 +6,7 @@ from botocore.exceptions import ClientError
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from src.core.exceptions import FlowError
+from .exceptions import FlowError
 
 
 INTERNAL_ERROR_MESSAGE = (

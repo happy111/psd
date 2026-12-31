@@ -1,18 +1,22 @@
 from fastapi import APIRouter, Depends, HTTPException
 from botocore.exceptions import BotoCoreError, ClientError
 
-from src.core.database import get_backend_state_table
-from src.core.config import Settings, get_settings
+from ..core.database import get_backend_state_table
+from ..core.config import Settings, get_settings
+from ..core.logger import get_logger
 
-from src.repository.health_repository import (
+from ..repository.health import (
     HealthRepository,
 )
 
-from src.services.health_service import (
+from ..services.health import (
     HealthService,
 )
 
-from src.schemas.health import HealthResponse
+from ..schemas.health import HealthResponse
+
+
+logger = get_logger(__name__)
 
 
 router = APIRouter(
@@ -56,6 +60,9 @@ def health(
 def database_health():
 
     try:
+
+        logger.info("Checking backend state table")
+
         table = get_backend_state_table()
 
         table.load()
@@ -66,7 +73,12 @@ def database_health():
             "table_status": table.table_status,
         }
 
-    except (BotoCoreError, ClientError) as exc:
+    except (BotoCoreError, ClientError, RuntimeError) as exc:
+
+        logger.error(
+            "DynamoDB health check failed",
+            extra={"error_type": type(exc).__name__},
+        )
 
         raise HTTPException(
             status_code=503,

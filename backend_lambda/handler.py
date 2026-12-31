@@ -3,7 +3,7 @@ import os
 
 from mangum import Mangum
 
-from src.app import app
+from app import app
 from src.core.config import Settings, get_settings
 
 

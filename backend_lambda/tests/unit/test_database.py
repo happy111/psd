@@ -256,3 +256,16 @@ def test_missing_agent_table_name(settings):
         ):
 
             get_agent_table_name()
+
+
+def test_state_service_uses_dynamodb_client(settings, monkeypatch):
+    from src.routes import state
+
+    client = Mock()
+    monkeypatch.setattr(state, "get_dynamodb_client", lambda: client)
+
+    service = state.get_state_service(settings)
+
+    assert service.repository.client is client
+    assert service.repository.backend_table == settings.backend_state_table_name
+    assert service.repository.agent_table == settings.agent_state_table_name

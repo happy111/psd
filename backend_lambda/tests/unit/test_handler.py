@@ -3,7 +3,7 @@ import json
 import pytest
 
 from src.core.config import Settings
-from src.handler import (
+from handler import (
     handler,
     settings,
     validate_lambda_settings,

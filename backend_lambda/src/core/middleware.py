@@ -12,7 +12,7 @@ from starlette.types import (
     Message,
 )
 
-from src.core.logger import (
+from .logger import (
     get_logger,
     request_id_var,
 )

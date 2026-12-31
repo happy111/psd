@@ -1,10 +1,10 @@
-from src.core.config import Settings
+from ..core.config import Settings
 
-from src.repository.health_repository import (
+from ..repository.health import (
     HealthRepository,
 )
 
-from src.schemas.health import (
+from ..schemas.health import (
     AgentHealth,
     AgentsHealth,
     ExtractionHealth,
